@@ -7,10 +7,10 @@ A clean, modern, and robust C console application to search for patterns in file
 Here is a short demonstration of the application in action:
 
 <!-- Option 1: Animated GIF (Recommended for GitHub READMEs) -->
-<img src="video/showcase.gif" width="100%" alt="Boyer-Moore Search Demo">
+<img src="showcase.gif" width="100%" alt="Boyer-Moore Search Demo">
 
 <!-- Option 2: Direct MP4 Video upload (Supported by GitHub Markdown) -->
-<!-- <video src="https://github.com/Kaaner4x/boyer-moore/raw/main/video/showcase.mp4" controls width="100%" muted autoplay loop></video> -->
+<!-- <video src="https://github.com/Kaaner4x/boyer-moore/raw/main/showcase.mp4" controls width="100%" muted autoplay loop></video> -->
 
 ## 📖 What is this Boyer-Moore File Search Application?
 
