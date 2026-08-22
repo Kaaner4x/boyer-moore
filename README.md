@@ -10,7 +10,7 @@ Here is a short demonstration of the application in action:
 <!-- ![Boyer-Moore Search Demo](video/showcase.gif) -->
 
 <!-- Option 2: Direct MP4 Video upload (Supported by GitHub Markdown) -->
-<video src="video/showcase.mp4" controls width="100%" muted autoplay loop></video>
+<video src="https://github.com/Kaaner4x/boyer-moore/raw/main/video/showcase.mp4" controls width="100%" muted autoplay loop></video>
 
 ## 📖 What is this Boyer-Moore File Search Application?
 
