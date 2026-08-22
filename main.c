@@ -4,20 +4,15 @@
 
 #define MAX_CHAR 256
 
-// Function to generate the bad character heuristic jump table
 void badCharHeuristic(const char *pattern, int patternLen, int badChar[MAX_CHAR]) {
-    // By default, set the jump distance for all characters to the pattern length
     for (int i = 0; i < MAX_CHAR; i++) {
         badChar[i] = patternLen;
     }
-
-    // Set shift values based on positions of characters in the pattern (excluding the last one)
     for (int i = 0; i < patternLen - 1; i++) {
         badChar[(unsigned char)pattern[i]] = patternLen - 1 - i;
     }
 }
 
-// Finds the line number (1-based) of the character at the specified index
 int getLineNumber(const char *text, int index) {
     int line = 1;
     for (int i = 0; i < index; i++) {
@@ -28,7 +23,6 @@ int getLineNumber(const char *text, int index) {
     return line;
 }
 
-// Boyer-Moore-Horspool Search Function
 void boyerMooreSearch(const char *text, int textLen, const char *pattern, int patternLen) {
     if (patternLen == 0) {
         printf("Error: Pattern cannot be empty.\n");
@@ -40,30 +34,24 @@ void boyerMooreSearch(const char *text, int textLen, const char *pattern, int pa
     }
 
     int badChar[MAX_CHAR];
-    
-    // Prepare the table
     badCharHeuristic(pattern, patternLen, badChar);
 
-    int shift = 0; // Shift of the pattern with respect to text
+    int shift = 0;
     int foundCount = 0;
 
     while (shift <= (textLen - patternLen)) {
         int j = patternLen - 1;
 
-        // Start comparing from right to left
         while (j >= 0 && pattern[j] == text[shift + j]) {
             j--;
         }
 
-        // If j < 0, it means the pattern has been found in the text
         if (j < 0) {
             int line = getLineNumber(text, shift);
             printf("Pattern found at index %d (Line %d).\n", shift, line);
             foundCount++;
-            // Shift the pattern to the next possible occurrence based on the bad character table
             shift += badChar[(unsigned char)text[shift + patternLen - 1]];
         } else {
-            // Shift the pattern based on the bad character table of the mismatching text character
             shift += badChar[(unsigned char)text[shift + patternLen - 1]];
         }
     }
@@ -75,7 +63,6 @@ void boyerMooreSearch(const char *text, int textLen, const char *pattern, int pa
     }
 }
 
-// File reading function
 char *readFile(const char *filename, int *fileLen) {
     FILE *file = fopen(filename, "rb");
     if (!file) {
@@ -83,7 +70,6 @@ char *readFile(const char *filename, int *fileLen) {
         return NULL;
     }
 
-    // Determine the size of the file
     fseek(file, 0, SEEK_END);
     long size = ftell(file);
     fseek(file, 0, SEEK_SET);
@@ -115,17 +101,14 @@ int main(int argc, char *argv[]) {
     int textLen = 0;
 
     if (argc >= 3) {
-        // Retrieve both parameters from command line arguments
         strncpy(filename, argv[1], sizeof(filename) - 1);
         filename[sizeof(filename) - 1] = '\0';
         strncpy(pattern, argv[2], sizeof(pattern) - 1);
         pattern[sizeof(pattern) - 1] = '\0';
     } else if (argc == 2) {
-        // Retrieve filename from argument, prompt only for pattern
         strncpy(filename, argv[1], sizeof(filename) - 1);
         filename[sizeof(filename) - 1] = '\0';
 
-        // Strip surrounding quotes if present in filename
         if (filename[0] == '"' || filename[0] == '\'') {
             int len = strlen(filename);
             if (len >= 2 && (filename[len - 1] == '"' || filename[len - 1] == '\'')) {
@@ -140,16 +123,13 @@ int main(int argc, char *argv[]) {
         }
         pattern[strcspn(pattern, "\r\n")] = '\0';
     } else {
-        // Prompt user interactively for both parameters
         printf("=== Boyer-Moore File Search Program ===\n");
         printf("Enter file path: ");
         if (fgets(filename, sizeof(filename), stdin) == NULL) {
             return 1;
         }
-        // Remove trailing newline character
         filename[strcspn(filename, "\r\n")] = '\0';
 
-        // Strip surrounding quotes if present
         if (filename[0] == '"' || filename[0] == '\'') {
             int len = strlen(filename);
             if (len >= 2 && (filename[len - 1] == '"' || filename[len - 1] == '\'')) {
